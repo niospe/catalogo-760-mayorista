@@ -228,7 +228,7 @@ function setupHeader(){
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])) }
 function photo(p){
   const f = p.foto;
-  if (!f) return `img/${p.img || p.id}.jpg`;
+  if (!f) return `img/${p.img || p.id}.jpg` + (p.v ? `?v=${p.v}` : "");
   const m = f.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/);
   if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w600`;
   return /^https?:\/\//.test(f) ? f : "img/" + f.replace(/^img\//, "");
@@ -388,9 +388,9 @@ function fromSheet(text){
 function load(){
   if (NEGOCIO.planilla){
     return fetch(NEGOCIO.planilla, { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.text() }).then(fromSheet)
-      .catch(() => fetch("productos.json").then(r => r.json()));
+      .catch(() => fetch("productos.json?t=" + Date.now()).then(r => r.json()));
   }
-  return fetch("productos.json").then(r => r.json());
+  return fetch("productos.json?t=" + Date.now()).then(r => r.json());
 }
 load().then(data => {
   P = data; P.forEach(p => byId[p.id] = p);

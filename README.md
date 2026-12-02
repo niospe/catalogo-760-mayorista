@@ -1,45 +1,51 @@
-# Cómo actualizar tu catálogo (760 Mayorista)
+# Catálogo 760 Mayorista
 
-Los precios, el stock y las fotos salen de una planilla de Google. Lo que cambies ahí aparece en el catálogo en unos 5 minutos, sin pedirle nada a nadie.
+- **Catálogo para clientes:** https://niospe.github.io/catalogo-760-mayorista/
+- **Panel para editar:** https://niospe.github.io/catalogo-760-mayorista/panel.html
 
-## Configuración (una sola vez)
+Los pedidos llegan por WhatsApp al 351 563-6009.
 
-1. Subí el archivo **Planilla 760 Mayorista.xlsx** a tu Google Drive.
-2. Abrilo y andá a **Archivo > Guardar como Hojas de cálculo de Google**. A partir de ahora trabajás siempre sobre esa copia.
-3. En esa planilla: **Archivo > Compartir > Publicar en la web**.
-   - En el primer menú elegí la hoja **Productos**.
-   - En el segundo elegí **Valores separados por comas (.csv)**.
-   - Tocá **Publicar** y copiá el link que aparece.
-4. Mandá ese link. Se pega una sola vez en el catálogo y queda conectado.
-5. Subí la carpeta **catalogo** a **app.netlify.com/drop**: entrás, arrastrás la carpeta y te da un link propio y gratis para pasarle a tus clientes. Si querés que el link no se venza, creá una cuenta gratis en Netlify.
+---
 
-## Uso diario
+## 1. Crear la clave del panel (lo hace el dueño de la cuenta de GitHub, una sola vez)
 
-Abrí la planilla en Google Sheets, en la compu o en el celular.
+1. Entrá a **https://github.com/settings/personal-access-tokens/new**.
+2. **Token name:** `Panel 760`.
+3. **Expiration:** elegí la fecha más lejana que te deje. Cuando venza, se repite este paso.
+4. **Repository access:** *Only select repositories* → elegí `catalogo-760-mayorista`.
+5. **Permissions → Repository permissions → Contents:** *Read and write*. No toques nada más.
+6. Tocá **Generate token** y copiá la clave. Empieza con `github_pat_`.
+7. Pasásela al dueño del negocio **por mensaje privado**. Esa clave solo sirve para modificar este catálogo y se puede borrar cuando quieras desde la misma página de GitHub.
 
-| Columna | Qué poner |
-|---|---|
-| precio | Precio del cajón, pack o unidad, sin $ ni puntos. Ej: `27000` |
-| precio medio | Solo si vendés medio cajón o medio pack. Si no, vacío. |
-| stock | `si` o `no`. Con `no` el producto se ve pero no se puede pedir. |
-| etiqueta | `Nuevo` u `Oferta` (opcional) |
-| nota | Texto corto bajo el nombre, ej: `mínimo 5 bolsas` (opcional) |
-| unidad | `cajón`, `pack`, `caja`, `unidad` o `bolsa` |
-| categoria | Escribila igual en todos los productos del mismo grupo |
-| foto | Vacío = usa la foto que ya tiene. Para una nueva, ver abajo. |
+## 2. Activar el panel (cada celular o compu, una sola vez)
 
-- **Producto nuevo:** agregá una fila al final con un código que no se repita.
-- **Sacar un producto:** borrá la fila.
-- **No cambies los títulos de la fila 1.**
+1. Abrí el panel: https://niospe.github.io/catalogo-760-mayorista/panel.html
+2. Pegá la clave y elegí un PIN de 4 a 6 números.
+3. Listo. Las próximas veces solo te pide el PIN.
 
-## Fotos nuevas
+La clave queda guardada en ese celular o compu, protegida con el PIN. Si te olvidás el PIN, tocá **"Olvidé el PIN / cambiar la clave"** y la cargás de nuevo.
 
-1. Sacá la foto con el celular, mejor sobre un fondo claro.
-2. Subila a una carpeta de Google Drive.
-3. En la foto: **Compartir > Cualquier persona con el enlace > Copiar enlace**.
-4. Pegá ese enlace en la columna **foto** del producto.
+## 3. Uso diario
 
-## Si algo no anda
+- **Cambiar precios o stock:** buscá el producto, cambiá el número o destildá **Hay stock**. Los productos sin stock se ven en el catálogo pero no se pueden pedir.
+- **Medio cajón o medio pack:** completá **½ precio**. Si lo dejás vacío, no aparece esa opción.
+- **Foto:** tocá la foto del producto y elegí una de la galería o sacá una nueva. El panel la recorta y la deja del mismo tamaño que las demás. Funciona mejor con el producto sobre un fondo claro.
+- **Producto nuevo:** **+ Producto**, completá los datos y la foto.
+- **Borrar:** **Borrar** en el producto. Si te arrepentís, tocá **No borrar** antes de guardar.
+- **Guardar:** los cambios no se publican hasta que tocás **Guardar cambios**. El catálogo se actualiza en 1 o 2 minutos.
 
-- Si la planilla no carga, el catálogo muestra la última lista que se subió, así que nunca queda vacío.
-- Los cambios tardan unos 5 minutos porque Google demora en actualizar la versión publicada.
+Los productos que cambiaste se ven resaltados en amarillo hasta que guardás.
+
+## 4. Actualizar muchos precios de una vez con Excel
+
+1. Tocá **Descargar Excel**: baja la lista actual con todos los precios.
+2. Cambiá los precios en el Excel. No toques la columna **codigo**.
+3. Tocá **Importar Excel** y elegí el archivo.
+4. El panel muestra qué precios cambian. Revisá y tocá **Aplicar cambios**, después **Guardar cambios**.
+
+También acepta un Excel exportado de otro sistema, como StarPOS, si tiene columnas de **producto** (o descripción) y **precio**. Se cruza por nombre, así que solo se actualizan los productos que se llaman igual. El panel avisa cuáles no encontró.
+
+## Si algo falla
+
+- **"La clave no tiene permiso o venció":** generá una clave nueva (paso 1) y cargala con **cambiar la clave**.
+- **"Hubo cambios desde otro lado":** alguien guardó desde otro celular. Recargá el panel y volvé a hacer tus cambios.
