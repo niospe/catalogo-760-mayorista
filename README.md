@@ -5,6 +5,8 @@
 
 Los pedidos llegan por WhatsApp al 351 563-6009.
 
+La intro animada aparece una vez por visita. Para verla de nuevo: https://niospe.github.io/catalogo-760-mayorista/?intro
+
 ---
 
 ## 1. Crear la clave del panel (lo hace el dueño de la cuenta de GitHub, una sola vez)
@@ -30,6 +32,7 @@ La clave queda guardada en ese celular o compu, protegida con el PIN. Si te olvi
 - **Cambiar precios o stock:** buscá el producto, cambiá el número o destildá **Hay stock**. Los productos sin stock se ven en el catálogo pero no se pueden pedir.
 - **Medio cajón o medio pack:** completá **½ precio**. Si lo dejás vacío, no aparece esa opción.
 - **Foto:** tocá la foto del producto y elegí una de la galería o sacá una nueva. El panel la recorta y la deja del mismo tamaño que las demás. Funciona mejor con el producto sobre un fondo claro.
+- **Foto por link:** tocá **Foto por link** y pegá el link de una imagen o de una foto de Google Drive compartida con "cualquier persona con el enlace". Si se puede, el panel la baja y la recorta igual que las demás; si no, usa el link tal cual.
 - **Producto nuevo:** **+ Producto**, completá los datos y la foto.
 - **Borrar:** **Borrar** en el producto. Si te arrepentís, tocá **No borrar** antes de guardar.
 - **Guardar:** los cambios no se publican hasta que tocás **Guardar cambios**. El catálogo se actualiza en 1 o 2 minutos.

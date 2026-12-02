@@ -22,6 +22,13 @@
   --crate:#f2b705; --crate-ink:#2a1f00; --wa:#1fa463; --wa-ink:#ffffff; --out:#5d6776; --offer:#ff6b52; --new:#6ea2ff; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+/* Intro: el líquido del 6 llena la pantalla */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;cursor:pointer;transition:opacity .5s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#intro img{position:relative;z-index:1;will-change:transform;width:min(56vw,280px);aspect-ratio:1;border-radius:50%;clip-path:circle(48.5%);box-shadow:0 0 0 2px #000;animation:introLogo .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes introLogo{from{transform:scale(.86);opacity:0}}
+
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.4}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -114,6 +121,7 @@ footer{color:var(--muted);font-size:12.5px;padding-block:10px 0}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
 </style>
 
+<div id="intro" role="presentation" aria-hidden="true" hidden><canvas></canvas><img src="logo.png" alt=""></div>
 <header class="top wrap">
   <div class="brand">
     <img class="logo" src="logo.png" alt="Logo de 760 Mayorista de Bebidas" width="64" height="64">
@@ -352,6 +360,49 @@ $("#q").addEventListener("input", e => { query = e.target.value; if (query && ca
 $("#form").addEventListener("input", () => { $("#dirWrap").hidden = document.querySelector('input[name="entrega"]:checked').value !== "Envío"; updateSend() });
 $("#form").addEventListener("submit", e => e.preventDefault());
 
+
+/* ---------- Intro ---------- */
+(function intro(){
+  const el = document.getElementById("intro");
+  let seen = false; try { seen = sessionStorage.getItem("intro760") === "1" } catch (e) {}
+  const force = /[?&]intro\b/.test(location.search);
+  if (!force && (seen || matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  try { sessionStorage.setItem("intro760", "1") } catch (e) {}
+  el.hidden = false;
+  const cv = el.querySelector("canvas"), cx = cv.getContext("2d");
+  let W, H, dpr;
+  function size(){ dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0) }
+  size(); addEventListener("resize", size);
+  const DUR = 2300, t0 = performance.now();
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const bubbles = Array.from({ length: 26 }, () => ({ x: Math.random(), r: 2 + Math.random() * 7, sp: .25 + Math.random() * .5, d: Math.random() }));
+  let done = false, raf;
+  function wave(level, amp, len, ph, color){
+    cx.beginPath(); cx.moveTo(0, H);
+    for (let x = 0; x <= W + 10; x += 10) cx.lineTo(x, level + Math.sin(x / len + ph) * amp + Math.sin(x / (len * .53) - ph * 1.3) * amp * .45);
+    cx.lineTo(W, H); cx.closePath(); cx.fillStyle = color; cx.fill();
+  }
+  function frame(now){
+    const t = Math.min(1, (now - t0) / DUR), k = ease(Math.max(0, (t - .12) / .88));
+    const amp = Math.max(4, Math.min(W, H) * .035 * (1 - k * .7));
+    const level = H * (1.08 - k * 1.25);
+    cx.clearRect(0, 0, W, H);
+    wave(level - amp * .6, amp, Math.max(60, W / 9), now / 260 + 1.7, "#d9d9d9");
+    wave(level, amp, Math.max(70, W / 7), now / 330, "#ffffff");
+    cx.fillStyle = "rgba(0,0,0,.16)";
+    for (const b of bubbles){
+      const y = H - ((now / 1000 * b.sp * H * .45 + b.d * H) % H);
+      if (y > level + amp * 2){ cx.beginPath(); cx.arc(b.x * W, y, b.r, 0, Math.PI * 2); cx.fill() }
+    }
+    if (t < 1 && !done) raf = requestAnimationFrame(frame); else finish();
+  }
+  function finish(){
+    if (done) return; done = true; cancelAnimationFrame(raf);
+    el.classList.add("out"); setTimeout(() => { el.remove(); removeEventListener("resize", size) }, 520);
+  }
+  el.addEventListener("click", finish);
+  raf = requestAnimationFrame(frame);
+})();
 setupHeader();
 function parseCSV(t){
   const rows = []; let row = [], f = "", q = false;

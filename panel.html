@@ -249,6 +249,7 @@ function clean(p){
   if (p.note) o.note = p.note;
   o.unit = p.unit || "pack";
   if (p.img) o.img = p.img;
+  if (p.foto) o.foto = p.foto;
   if (p.v) o.v = p.v;
   return o;
 }
@@ -259,8 +260,13 @@ function renderCats(){
   $("#catSel").innerHTML = `<option value="">Todas las categorías</option>` + cs.map(c => `<option${c === cat ? " selected" : ""}>${esc(c)}</option>`).join("");
   $("#cats").innerHTML = cs.map(c => `<option value="${esc(c)}">`).join("");
 }
+function linkSrc(f){
+  const m = f.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/);
+  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w600` : f;
+}
 function imgSrc(p){
   if (photos[p.id]) return "data:image/jpeg;base64," + photos[p.id];
+  if (p.foto) return linkSrc(p.foto);
   return `img/${p.img || p.id}.jpg` + (p.v ? `?v=${p.v}` : "");
 }
 function isDirty(p){
@@ -283,8 +289,9 @@ function rowHTML(p){
       <label class="stock"><input type="checkbox" data-k="stock"${p.stock ? " checked" : ""}> Hay stock</label>
       <label class="lbl">Nota<input class="field" data-k="note" value="${esc(p.note || "")}" placeholder="opcional"></label>
     </div>
-    <div class="row-foot"><span>Código ${p.id}${d ? " · se va a borrar al guardar" : ""}</span>
-      <button class="btn danger" type="button" data-del="${p.id}">${d ? "No borrar" : "Borrar"}</button></div>
+    <div class="row-foot"><span>Código ${p.id}${p.foto && !photos[p.id] ? " · foto por link" : ""}${d ? " · se va a borrar al guardar" : ""}</span>
+      <span style="display:flex;gap:6px"><button class="btn light" type="button" data-link="${p.id}">Foto por link</button>
+      <button class="btn danger" type="button" data-del="${p.id}">${d ? "No borrar" : "Borrar"}</button></span></div>
   </article>`;
 }
 function visible(){
@@ -325,6 +332,8 @@ $("#list").addEventListener("click", e => {
   const del = e.target.closest("[data-del]"), ph = e.target.closest("[data-photo]");
   if (del){ const id = +del.dataset.del; deleted.has(id) ? deleted.delete(id) : deleted.add(id); refreshRow(id); updateSave() }
   if (ph){ photoFor = +ph.dataset.photo; $("#photoIn").value = ""; $("#photoIn").click() }
+  const lk = e.target.closest("[data-link]");
+  if (lk) askLink(+lk.dataset.link);
 });
 $("#q").addEventListener("input", e => { q = e.target.value; render() });
 $("#catSel").addEventListener("change", e => { cat = e.target.value; render() });
@@ -344,6 +353,31 @@ $("#photoIn").addEventListener("change", async e => {
     refreshRow(photoFor); updateSave(); toast("Foto lista. Tocá «Guardar cambios» para publicarla.");
   } catch { toast("No se pudo leer esa imagen. Probá con otra foto.") }
 });
+function askLink(id){
+  const p = P.find(x => x.id === id);
+  dialog("Foto por link", `<p>Pegá el link de una imagen (de una página web o de Google Drive compartida con «cualquier persona con el enlace»).</p>
+    <input class="field" id="linkIn" type="url" placeholder="https://…" value="${esc(p.foto || "")}">
+    <p class="err" id="linkErr"></p>`,
+    [["Usar esta foto", () => useLink(p), "btn ok"], ...(p.foto ? [["Quitar link", () => { delete p.foto; closeDialog(); refreshRow(id); updateSave() }, "btn light"]] : []), ["Cancelar", closeDialog, "btn light"]]);
+  setTimeout(() => $("#linkIn").focus(), 30);
+}
+async function useLink(p){
+  const url = $("#linkIn").value.trim();
+  if (!/^https?:\/\/\S+$/.test(url)){ $("#linkErr").textContent = "Pegá un link que empiece con https://"; return }
+  $("#linkErr").textContent = "Probando la imagen…";
+  const ok = await new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = linkSrc(url) });
+  if (!ok){ $("#linkErr").textContent = "Ese link no abre una imagen. Si es de Drive, revisá que esté compartida con «cualquier persona con el enlace»."; return }
+  try {
+    const r = await fetch(linkSrc(url), { mode: "cors" }); if (!r.ok) throw 0;
+    photos[p.id] = await normalizePhoto(await r.blob());
+    delete p.foto;
+    toast("Foto lista y recortada. Tocá «Guardar cambios».");
+  } catch {
+    p.foto = url; delete photos[p.id];
+    toast("Se va a usar la foto desde ese link. Tocá «Guardar cambios».", 4500);
+  }
+  closeDialog(); refreshRow(p.id); updateSave();
+}
 function loadImg(file){ return new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file) }) }
 async function normalizePhoto(file){
   const img = await loadImg(file);
