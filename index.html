@@ -113,7 +113,17 @@ label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5p
 .radios label{flex-direction:row;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600}
 .radios label:has(input:checked){border-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,transparent)}
 .send{font-size:16px;padding:14px}
-.send[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.send[aria-disabled="true"]{opacity:.55}
+.field[aria-invalid="true"]{border-color:var(--offer);box-shadow:0 0 0 2px color-mix(in srgb,var(--offer) 25%,transparent)}
+#sendHint.err{color:var(--offer);font-weight:600;font-size:13.5px}
+.step button.max{opacity:.4}
+.sent{border:1px solid var(--wa);background:color-mix(in srgb,var(--wa) 10%,transparent);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.sent p{margin:0;font-weight:600}
+.sent div{display:flex;gap:8px;flex-wrap:wrap}
+.sent button{border:0;border-radius:10px;padding:10px 14px;font-weight:700}
+.sent .yes{background:var(--ink);color:var(--bg)} .sent .no{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:60;max-width:min(92vw,440px);width:max-content;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;line-height:1.35;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 .fine{font-size:12.5px;color:var(--muted);margin:0}
 .clear{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:13px;align-self:flex-start;padding:0}
 footer{color:var(--muted);font-size:12.5px;padding-block:10px 0}
@@ -155,6 +165,7 @@ footer{color:var(--muted);font-size:12.5px;padding-block:10px 0}
 
 <div class="bar" id="bar" hidden><button id="openCart" type="button"><span id="barCount">Ver pedido</span><span class="tot" id="barTotal"></span></button></div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sheet-bg" id="sheetBg" hidden></div>
 <section class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-in">
@@ -179,7 +190,11 @@ footer{color:var(--muted);font-size:12.5px;padding-block:10px 0}
         <textarea class="field" id="obs" name="obs" rows="2" placeholder="Horario, forma de pago…"></textarea>
       </label>
       <a class="wa-btn send" id="send" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
-      <p class="fine" id="sendHint">Completá tu nombre para enviar el pedido.</p>
+      <p class="fine" id="sendHint" aria-live="polite">Completá tu nombre para enviar el pedido.</p>
+      <div class="sent" id="sentBox" hidden>
+        <p>¿Ya mandaste el pedido por WhatsApp?</p>
+        <div><button type="button" class="yes" id="sentYes">Sí, vaciar el pedido</button><button type="button" class="no" id="sentNo">No, sigo editando</button></div>
+      </div>
       <p class="fine">Los precios pueden cambiar sin aviso. Te confirmamos stock y total por WhatsApp.</p>
       <button type="button" class="clear" id="clear">Vaciar pedido</button>
     </form>
@@ -259,7 +274,7 @@ function card(p){
       <button type="button" data-mode="full" data-id="${p.id}" aria-pressed="${m === "full"}">${u[0].toUpperCase() + u.slice(1)}</button>
       <button type="button" data-mode="half" data-id="${p.id}" aria-pressed="${m === "half"}">½ ${u}</button></div>` : "";
   const act = !p.stock ? `<button class="add" type="button" disabled>No disponible</button>`
-    : q ? `<div class="step"><button type="button" data-dec="${key}" aria-label="Quitar uno">−</button><output>${q}</output><button type="button" data-inc="${key}" aria-label="Agregar uno">+</button></div>`
+    : q ? `<div class="step"><button type="button" data-dec="${key}" aria-label="Quitar uno">−</button><output>${q}</output><button type="button" data-inc="${key}" aria-label="Agregar uno"${m === "half" ? ' class="max"' : ""}>+</button></div>`
     : `<button class="add" type="button" data-inc="${key}">Agregar</button>`;
   return `<article class="card${p.stock ? "" : " is-out"}" data-card="${p.id}">
     <div class="ph"><img src="${photo(p)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${ini}'}))">${badge}</div>
@@ -301,7 +316,7 @@ function renderSheet(){
       <div class="n">${esc(nameLine(l.p, l.m))}<div class="s">${fmt(priceOf(l.p, l.m))} c/${l.m === "half" ? "½ " + unitOf(l.p) : unitOf(l.p)}</div></div>
       <div class="p">${fmt(l.sub)}</div>
       <div></div>
-      <div class="step"><button type="button" data-dec="${l.k}" aria-label="Quitar uno">−</button><output>${l.q}</output><button type="button" data-inc="${l.k}" aria-label="Agregar uno">+</button></div>
+      <div class="step"><button type="button" data-dec="${l.k}" aria-label="Quitar uno">−</button><output>${l.q}</output><button type="button" data-inc="${l.k}" aria-label="Agregar uno"${l.m === "half" ? ' class="max"' : ""}>+</button></div>
     </div>`).join("") : `<p class="empty">Tu pedido está vacío.</p>`;
   $("#total").textContent = fmt(total());
   updateSend();
@@ -317,6 +332,13 @@ function message(){
   if (obs) t += `\nComentarios: ${obs}`;
   return t;
 }
+function showMissing(){
+  if (!lines().length){ toast("Agregá productos para armar el pedido."); return }
+  const f = !$("#nombre").value.trim() ? $("#nombre") : $("#dir");
+  f.setAttribute("aria-invalid", "true"); f.focus();
+  $("#sendHint").classList.add("err");
+  toast(f.id === "nombre" ? "Falta tu nombre: escribilo para poder enviar el pedido." : "Falta la dirección de entrega.");
+}
 function updateSend(){
   const ok = lines().length > 0 && $("#nombre").value.trim() && !(document.querySelector('input[name="entrega"]:checked').value === "Envío" && !$("#dir").value.trim());
   const a = $("#send");
@@ -325,7 +347,35 @@ function updateSend(){
   $("#sendHint").textContent = !lines().length ? "Agregá productos para armar el pedido." : !$("#nombre").value.trim() ? "Completá tu nombre para enviar el pedido." : ok ? "Se abre WhatsApp con el pedido listo. Solo tenés que tocar enviar." : "Completá la dirección de entrega.";
 }
 
+let toastT;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 4200);
+}
+// Medio cajón/pack: máximo uno por producto. Dos medios pasan a uno entero.
+function fixHalves(){
+  for (const k of Object.keys(cart)){
+    const [id, m] = k.split("|");
+    if (m === "half" && cart[k] > 1){
+      cart[id + "|full"] = (cart[id + "|full"] || 0) + Math.floor(cart[k] / 2);
+      cart[k] %= 2; if (!cart[k]) delete cart[k];
+    }
+  }
+}
 function change(key, d){
+  $("#sentBox").hidden = true;
+  const [id, m] = key.split("|");
+  if (m === "half" && d > 0 && (cart[key] || 0) >= 1){
+    const u = unitOf(byId[id]);
+    delete cart[key];
+    cart[id + "|full"] = (cart[id + "|full"] || 0) + 1;
+    mode[id] = "full";
+    store.set("pedido", cart);
+    rerenderCard(id); renderBar();
+    if (!$("#sheet").hidden) renderSheet();
+    toast(`El medio ${u} es de a uno. Dos medios hacen un ${u} entero, así que lo pasamos a 1 ${u}.`);
+    return;
+  }
   cart[key] = Math.max(0, (cart[key] || 0) + d);
   if (!cart[key]) delete cart[key];
   store.set("pedido", cart);
@@ -349,15 +399,20 @@ document.addEventListener("click", e => {
   else if (t.id === "closeCart") openSheet(false);
   else if (t.id === "clear"){ cart = {}; store.set("pedido", cart); renderList(); renderBar(); renderSheet() }
   else if (t.id === "send"){
-    if (t.getAttribute("aria-disabled") === "true"){ e.preventDefault(); return }
+    if (t.getAttribute("aria-disabled") === "true"){ e.preventDefault(); showMissing(); return }
     store.set("nroPedido", store.get("nroPedido", 0) + 1);
-    setTimeout(updateSend, 50);
+    setTimeout(() => { updateSend(); $("#sentBox").hidden = false }, 50);
   }
+  else if (t.id === "sentYes"){
+    cart = {}; store.set("pedido", cart); $("#obs").value = ""; $("#sentBox").hidden = true;
+    renderList(); renderBar(); openSheet(false); toast("Listo, vaciamos el pedido. ¡Gracias por tu compra!");
+  }
+  else if (t.id === "sentNo") $("#sentBox").hidden = true;
 });
 $("#sheetBg").addEventListener("click", () => openSheet(false));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) openSheet(false) });
 $("#q").addEventListener("input", e => { query = e.target.value; if (query && cat !== "Todo"){ cat = "Todo"; renderPills() } renderList() });
-$("#form").addEventListener("input", () => { $("#dirWrap").hidden = document.querySelector('input[name="entrega"]:checked').value !== "Envío"; updateSend() });
+$("#form").addEventListener("input", e => { if (e.target.value && e.target.value.trim()) e.target.removeAttribute("aria-invalid"); if (!$("#form [aria-invalid]")) $("#sendHint").classList.remove("err"); $("#dirWrap").hidden = document.querySelector('input[name="entrega"]:checked').value !== "Envío"; updateSend() });
 $("#form").addEventListener("submit", e => e.preventDefault());
 
 
@@ -445,6 +500,7 @@ function load(){
 }
 load().then(data => {
   P = data; P.forEach(p => byId[p.id] = p);
+  fixHalves(); store.set("pedido", cart);
   const n = P.length, sin = P.filter(p => !p.stock).length;
   $("#foot").textContent = `${n} productos · ${sin} sin stock por ahora. Precios mayoristas por cajón, pack o unidad según se indica.`;
   renderPills(); renderList(); renderBar();
