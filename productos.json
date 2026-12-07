@@ -7,7 +7,7 @@
 {"id":6,"cat":"Línea Coca-Cola","name":"Coca-Cola 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón","v":1796663915099},
 {"id":7,"cat":"Línea Coca-Cola","name":"Coca-Cola sin azúcar 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón","v":1796664295351},
 {"id":8,"cat":"Línea Coca-Cola","name":"Sprite ret 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón","v":1796664124071},
-{"id":9,"cat":"Línea Coca-Cola","name":"Fanta ret 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón","img":4},
+{"id":9,"cat":"Línea Coca-Cola","name":"Fanta ret 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón","v":1796671501781},
 {"id":10,"cat":"Línea Coca-Cola","name":"Coca-Cola desc 2.500 cc x6","price":28000,"stock":true,"unit":"pack"},
 {"id":11,"cat":"Línea Coca-Cola","name":"Coca-Cola sin azúcar desc 2250cc x6","price":27000,"stock":true,"unit":"pack","v":1796664378016},
 {"id":12,"cat":"Línea Coca-Cola","name":"Sprite desc 2250cc x6","price":27000,"stock":false,"unit":"pack"},
