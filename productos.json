@@ -4,7 +4,7 @@
 {"id":3,"cat":"Línea Coca-Cola","name":"Sprite 2 L cajón x8","price":27000,"half":13500,"stock":true,"unit":"cajón","v":1796663368671},
 {"id":4,"cat":"Línea Coca-Cola","name":"Fanta 2 L cajón x8","price":27000,"half":13500,"stock":true,"unit":"cajón","v":1796663238477},
 {"id":5,"cat":"Línea Coca-Cola","name":"Coca-Cola 2,5 L cajón x8","price":32000,"half":16000,"stock":true,"unit":"cajón","v":1796663823093},
-{"id":6,"cat":"Línea Coca-Cola","name":"Coca-Cola 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón","v":1796663737429},
+{"id":6,"cat":"Línea Coca-Cola","name":"Coca-Cola 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón","v":1796663915099},
 {"id":7,"cat":"Línea Coca-Cola","name":"Coca-Cola sin azúcar 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón"},
 {"id":8,"cat":"Línea Coca-Cola","name":"Sprite ret 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón"},
 {"id":9,"cat":"Línea Coca-Cola","name":"Fanta ret 1,25 L cajón x8","price":21000,"half":10500,"stock":true,"unit":"cajón","img":4},
