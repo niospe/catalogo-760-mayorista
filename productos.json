@@ -30,7 +30,7 @@
 {"id":29,"cat":"Línea Coca-Cola","name":"Coca-Cola 237cc, x 12","price":14000,"stock":true,"unit":"pack","v":1796672190922},
 {"id":30,"cat":"Línea Coca-Cola","name":"Coca-Cola 350 cc. x 24","price":31000,"stock":true,"unit":"pack"},
 {"id":31,"cat":"Línea Coca-Cola","name":"Ades 200 ml x6","price":5200,"stock":true,"badge":"Nuevo","unit":"pack","foto":"https://www.pedidoseli.com.ar/web/image/product.product/1204/image_1024/ADES%20jugo%20naranja%20x%20200cc?unique=9b4aadc"},
-{"id":32,"cat":"Pritty y gaseosas","name":"Pritty 3000cc. x6","price":15500,"stock":true,"unit":"pack"},
+{"id":32,"cat":"Pritty y gaseosas","name":"Pritty 3000cc. x6","price":15500,"stock":true,"unit":"pack","foto":"https://mayoristargb.com.ar/wp/wp-content/uploads/2020/10/PRITTY-LIMON-3L-1-5063.png"},
 {"id":33,"cat":"Pritty y gaseosas","name":"Pritty 2,25 L x6","price":11900,"stock":true,"unit":"pack"},
 {"id":34,"cat":"Pritty y gaseosas","name":"Pritty 2.250cc. x6 sin azúcar","price":11900,"stock":true,"unit":"pack"},
 {"id":35,"cat":"Pritty y gaseosas","name":"Pritty 1000cc. x9","price":12500,"stock":true,"unit":"pack"},
