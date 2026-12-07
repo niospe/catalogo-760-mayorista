@@ -17,7 +17,7 @@
 {"id":16,"cat":"Línea Coca-Cola","name":"Sprite desc 1500cc x6","price":21000,"stock":true,"unit":"pack","v":1796665148600},
 {"id":17,"cat":"Línea Coca-Cola","name":"Fanta desc 1500cc x6","price":21000,"stock":true,"unit":"pack","img":4},
 {"id":18,"cat":"Línea Coca-Cola","name":"Coca-Cola desc 1000cc x9","stock":false,"unit":"pack"},
-{"id":19,"cat":"Línea Coca-Cola","name":"Coca-Cola desc 500cc x12","price":19000,"stock":true,"unit":"pack"},
+{"id":19,"cat":"Línea Coca-Cola","name":"Coca-Cola desc 500cc x12","price":19000,"stock":true,"unit":"pack","v":1796665293558},
 {"id":20,"cat":"Línea Coca-Cola","name":"Coca-Cola sin azúcar desc 500cc x12","price":19000,"stock":true,"unit":"pack"},
 {"id":21,"cat":"Línea Coca-Cola","name":"Fanta desc 500cc x12","price":19000,"stock":true,"unit":"pack","img":4},
 {"id":22,"cat":"Línea Coca-Cola","name":"Sprite desc 500cc x12","price":19000,"stock":true,"unit":"pack"},
