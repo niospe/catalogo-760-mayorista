@@ -38,7 +38,12 @@ label.lbl{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weigh
 .gate-box{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .gate-box img{width:64px;height:64px;border-radius:50%;background:#000}
 .gate-box p{margin:0;font-size:14px}
-.pin{font-size:28px;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums}
+.pass{font-size:17px;padding:11px 12px}
+.pw-row{display:flex;gap:8px}
+.pw-row .field{flex:1}
+.done{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.done code{font-size:19px;font-weight:700;word-break:break-all;user-select:all}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .err{color:var(--danger);font-size:14px;min-height:1.2em;margin:0}
 .link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:13px;align-self:flex-start}
 
@@ -84,38 +89,49 @@ main{padding-block:12px 60px}
 </head>
 <body>
 
-<!-- Configuración inicial -->
-<section class="gate" id="setup" hidden>
-  <form class="gate-box" id="setupForm">
-    <img src="logo.png" alt="760 Mayorista">
-    <h1>Activar panel</h1>
-    <p class="muted">Esto se hace una sola vez en cada celular o compu. Pegá la clave de GitHub y elegí un PIN.</p>
-    <label class="lbl" for="tok">Clave de GitHub
-      <input class="field" id="tok" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
-    </label>
-    <label class="lbl" for="pin1">PIN (4 a 6 números)
-      <input class="field pin" id="pin1" inputmode="numeric" pattern="\d{4,6}" maxlength="6" autocomplete="new-password" required>
-    </label>
-    <label class="lbl" for="pin2">Repetí el PIN
-      <input class="field pin" id="pin2" inputmode="numeric" pattern="\d{4,6}" maxlength="6" autocomplete="new-password" required>
-    </label>
-    <p class="err" id="setupErr"></p>
-    <button class="btn" type="submit" id="setupBtn">Activar</button>
-  </form>
-</section>
-
-<!-- Ingreso con PIN -->
+<!-- Entrada con contraseña -->
 <section class="gate" id="login" hidden>
   <form class="gate-box" id="loginForm">
     <img src="logo.png" alt="760 Mayorista">
     <h1>Panel</h1>
-    <label class="lbl" for="pin">Ingresá tu PIN
-      <input class="field pin" id="pin" inputmode="numeric" maxlength="6" autocomplete="current-password" required>
+    <input class="vh" type="text" name="username" value="760 Mayorista" autocomplete="username" tabindex="-1" aria-hidden="true">
+    <label class="lbl" for="pw">Contraseña
+      <input class="field pass" id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
     </label>
     <p class="err" id="loginErr"></p>
-    <button class="btn" type="submit">Entrar</button>
-    <button class="link" type="button" id="reset">Olvidé el PIN / cambiar la clave</button>
+    <button class="btn" type="submit" id="loginBtn">Entrar</button>
+    <button class="link" type="button" id="toSetup">Configurar el acceso (lo hace el dueño de GitHub)</button>
   </form>
+</section>
+
+<!-- Configurar el acceso (una vez, la hace el dueño de la cuenta de GitHub) -->
+<section class="gate" id="setup" hidden>
+  <form class="gate-box" id="setupForm">
+    <img src="logo.png" alt="760 Mayorista">
+    <h1>Configurar el acceso</h1>
+    <p class="muted">Pegá la clave de GitHub una sola vez. Queda guardada encriptada con la contraseña de abajo, y con esa contraseña se entra desde cualquier celular o compu.</p>
+    <label class="lbl" for="tok">Clave de GitHub
+      <input class="field" id="tok" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+    </label>
+    <label class="lbl" for="newPw">Contraseña para entrar
+      <span class="pw-row"><input class="field pass" id="newPw" autocomplete="off" autocapitalize="none" spellcheck="false" required minlength="14"><button class="btn light" type="button" id="otherPw">Otra</button></span>
+    </label>
+    <p class="muted" style="font-size:13px">Te armamos una al azar. Podés cambiarla, pero que tenga al menos 14 letras: queda guardada en una página pública y una corta se puede adivinar.</p>
+    <p class="err" id="setupErr"></p>
+    <button class="btn" type="submit" id="setupBtn">Guardar acceso</button>
+    <button class="link" type="button" id="toLogin">Volver</button>
+  </form>
+  <div class="gate-box" id="setupDone" hidden>
+    <img src="logo.png" alt="760 Mayorista">
+    <h1>Acceso listo</h1>
+    <div class="done">
+      <p>La contraseña para entrar al panel es:</p>
+      <code id="donePw"></code>
+      <button class="btn light" type="button" id="copyPw">Copiar contraseña</button>
+    </div>
+    <p class="muted">Pasásela a quien vaya a editar el catálogo por mensaje privado. Funciona en 1 o 2 minutos, cuando GitHub publica el cambio.</p>
+    <button class="btn" type="button" id="doneIn">Entrar al panel</button>
+  </div>
 </section>
 
 <!-- Panel -->
@@ -155,7 +171,7 @@ const REPO = { owner: "niospe", name: "catalogo-760-mayorista", branch: "main" }
 /* ========================================= */
 const API = "https://api.github.com";
 const $ = s => document.querySelector(s);
-const KEY = "panel760";
+const ACCESS = "acceso.json";
 const UNITS = ["cajón", "pack", "caja", "unidad", "bolsa"];
 let token = null, P = [], orig = "", jsonSha = null, photos = {}, deleted = new Set(), q = "", cat = "", photoFor = null;
 
@@ -173,22 +189,27 @@ const textToB64 = t => { const bytes = new TextEncoder().encode(t); let s = ""; 
 function toast(msg, ms = 3200){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, ms) }
 function show(id){ for (const s of ["setup", "login", "app"]) $("#" + s).hidden = s !== id }
 
-/* ---------- clave cifrada con el PIN ---------- */
-async function deriveKey(pin, salt){
-  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+/* ---------- clave de GitHub encriptada con la contraseña (en acceso.json) ---------- */
+const ITER = 600000;
+const pack = a => btoa(String.fromCharCode(...new Uint8Array(a)));
+const unpack = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+async function deriveKey(pw, salt, iter){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
 }
-async function saveToken(tok, pin){
+async function sealToken(tok, pw){
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await deriveKey(pin, salt), new TextEncoder().encode(tok));
-  const pack = a => btoa(String.fromCharCode(...new Uint8Array(a)));
-  localStorage.setItem(KEY, JSON.stringify({ salt: pack(salt), iv: pack(iv), ct: pack(ct) }));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await deriveKey(pw, salt, ITER), new TextEncoder().encode(tok));
+  return JSON.stringify({ v: 1, iter: ITER, salt: pack(salt), iv: pack(iv), ct: pack(ct) }, null, 1) + "\n";
 }
-async function openToken(pin){
-  const s = JSON.parse(localStorage.getItem(KEY));
-  const un = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: un(s.iv) }, await deriveKey(pin, un(s.salt)), un(s.ct));
+async function openToken(box, pw){
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unpack(box.iv) }, await deriveKey(pw, unpack(box.salt), box.iter || ITER), unpack(box.ct));
   return new TextDecoder().decode(pt);
+}
+const WORDS = "agua arena arroz azul balde barco bolsa bombo bosque brasa brisa burbuja cafe caja cajon calle cama campo canela carbon carro casa cebolla cielo cinta clavo coco cohete copa corcho cuerda chispa choclo dado delfin diente dulce duna escoba espuma estrella faro fernet fiesta flor foco fuego galleta gato globo gorra grano grillo hielo hoja hormiga humo isla jabon jarra jugo lago lapiz lata leche lechuga lena leon limon lluvia lobo luna madera mango mano manta mapa mar mate melon menta mesa miel mono monte mosca nube nuez oasis ola oliva oro oso paja pala palma pan papel parque pasto pato perro pez piedra pino pipa playa pluma polvo puente pulpo queso radio rama rana rayo red reloj rio roca rosa rueda sal salsa selva siesta silla sol soda sopa tango taza techo tierra tigre toro tren trigo trueno uva vaca vela verano vino volcan yerba zorro".split(" ");
+function makePw(){
+  const r = crypto.getRandomValues(new Uint32Array(5));
+  return [0, 1, 2, 3].map(i => WORDS[r[i] % WORDS.length]).join("-") + "-" + (10 + r[4] % 90);
 }
 
 /* ---------- GitHub ---------- */
@@ -237,7 +258,7 @@ async function commit(){
     render(); updateSave();
     toast("Guardado. El catálogo se actualiza en 1 o 2 minutos.", 5000);
   } catch (e){
-    toast(e.status === 401 || e.status === 403 ? "La clave de GitHub no tiene permiso o venció. Tocá «cambiar la clave»." : "No se pudo guardar. Revisá la conexión y probá de nuevo.", 6000);
+    toast(e.status === 401 || e.status === 403 ? "La clave de GitHub no tiene permiso o venció. Hay que configurar el acceso de nuevo." : "No se pudo guardar. Revisá la conexión y probá de nuevo.", 6000);
   } finally { btn.textContent = "Guardar cambios"; updateSave() }
 }
 function clean(p){
@@ -464,36 +485,53 @@ function closeDialog(){ $("#dlgBg").hidden = true }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDialog() });
 
 /* ---------- acceso ---------- */
+try { localStorage.removeItem("panel760") } catch {}
+function openApp(){
+  show("app");
+  loadData().catch(x => { $("#status").textContent = ""; show("login"); $("#loginErr").textContent = x.status === 401 ? "La clave de GitHub venció o se borró. Hay que configurar el acceso de nuevo." : "No se pudo cargar la lista. Revisá internet." });
+}
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("#loginErr"), btn = $("#loginBtn"), pw = $("#pw").value.trim();
+  err.textContent = ""; btn.disabled = true; btn.textContent = "Entrando…";
+  try {
+    const r = await fetch(ACCESS + "?t=" + Date.now(), { cache: "no-store" });
+    if (r.status === 404){ err.textContent = "Todavía no se configuró el acceso. Si recién se hizo, esperá 2 minutos y probá de nuevo."; return }
+    if (!r.ok) throw 0;
+    const box = await r.json();
+    try { token = await openToken(box, pw) } catch { err.textContent = "Contraseña incorrecta. Fijate que esté igual, con los guiones."; $("#pw").select(); return }
+    openApp();
+  } catch { err.textContent = "No se pudo conectar. Revisá internet." }
+  finally { btn.disabled = false; btn.textContent = "Entrar" }
+});
+$("#toSetup").addEventListener("click", () => { $("#newPw").value = makePw(); $("#setupForm").hidden = false; $("#setupDone").hidden = true; show("setup"); $("#tok").focus() });
+$("#toLogin").addEventListener("click", () => { show("login"); $("#pw").focus() });
+$("#otherPw").addEventListener("click", () => { $("#newPw").value = makePw() });
 $("#setupForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const tok = $("#tok").value.trim(), p1 = $("#pin1").value, p2 = $("#pin2").value, err = $("#setupErr");
-  if (!/^\d{4,6}$/.test(p1)) return err.textContent = "El PIN tiene que tener de 4 a 6 números.";
-  if (p1 !== p2) return err.textContent = "Los PIN no coinciden.";
-  err.textContent = ""; $("#setupBtn").disabled = true; $("#setupBtn").textContent = "Verificando…";
+  const tok = $("#tok").value.trim(), pw = $("#newPw").value.trim(), err = $("#setupErr"), btn = $("#setupBtn");
+  if (pw.length < 14) return err.textContent = "La contraseña tiene que tener al menos 14 letras.";
+  err.textContent = ""; btn.disabled = true; btn.textContent = "Verificando…";
   token = tok;
   try {
     const repo = await gh("");
     if (!repo.permissions?.push) throw Object.assign(new Error(), { status: 403 });
-    await saveToken(tok, p1);
-    $("#tok").value = ""; show("app"); await loadData();
+    btn.textContent = "Guardando…";
+    let sha;
+    try { sha = (await gh(`/contents/${ACCESS}?ref=${REPO.branch}&t=${Date.now()}`)).sha } catch (x){ if (x.status !== 404) throw x }
+    await gh(`/contents/${ACCESS}`, { method: "PUT", body: JSON.stringify({ message: "Panel: actualiza el acceso", content: textToB64(await sealToken(tok, pw)), branch: REPO.branch, ...(sha ? { sha } : {}) }) });
+    $("#tok").value = ""; $("#donePw").textContent = pw;
+    $("#setupForm").hidden = true; $("#setupDone").hidden = false; $("#doneIn").focus();
   } catch (x){
     token = null;
     err.textContent = x.status === 401 ? "La clave no es válida. Copiala de nuevo, completa." : x.status === 403 || x.status === 404 ? "La clave no tiene permiso para escribir en este catálogo." : "No se pudo conectar con GitHub. Revisá internet.";
-  } finally { $("#setupBtn").disabled = false; $("#setupBtn").textContent = "Activar" }
+  } finally { btn.disabled = false; btn.textContent = "Guardar acceso" }
 });
-$("#loginForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  try { token = await openToken($("#pin").value) } catch { $("#loginErr").textContent = "PIN incorrecto."; $("#pin").select(); return }
-  $("#pin").value = ""; show("app");
-  try { await loadData() } catch (x){ $("#status").textContent = ""; toast(x.status === 401 ? "La clave de GitHub venció o se borró. Tocá «cambiar la clave»." : "No se pudo cargar la lista. Revisá internet.", 6000); if (x.status === 401){ show("login") } }
+$("#copyPw").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#donePw").textContent); toast("Contraseña copiada.") } catch { toast("No se pudo copiar: mantené apretada la contraseña para copiarla.") }
 });
-$("#reset").addEventListener("click", () => {
-  dialog("Cambiar la clave", `<p>Se borra la clave guardada en este dispositivo y vas a tener que pegar una clave de GitHub y elegir un PIN nuevo. La lista de productos no se toca.</p>`,
-    [["Borrar y configurar de nuevo", () => { localStorage.removeItem(KEY); closeDialog(); show("setup") }, "btn"], ["Cancelar", closeDialog, "btn light"]]);
-});
-let stored = null; try { stored = localStorage.getItem(KEY) } catch {}
-show(stored ? "login" : "setup");
-(stored ? $("#pin") : $("#tok")).focus();
+$("#doneIn").addEventListener("click", openApp);
+show("login"); $("#pw").focus();
 </script>
 </body>
 </html>
