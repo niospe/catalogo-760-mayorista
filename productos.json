@@ -24,7 +24,7 @@
 {"id":23,"cat":"Línea Coca-Cola","name":"Coca-Cola lata 354 cc. x 6","price":9000,"stock":true,"unit":"pack","foto":"https://images.pricely.ar/images/1/7790895000232.webp"},
 {"id":24,"cat":"Línea Coca-Cola","name":"Coca-Cola lata 220 cc. x 6","price":6000,"stock":true,"badge":"Oferta","unit":"pack","v":1796665652833},
 {"id":25,"cat":"Línea Coca-Cola","name":"Coca-Cola sin azúcar Lata x 6","price":9000,"stock":true,"unit":"pack","v":1796665876866},
-{"id":26,"cat":"Línea Coca-Cola","name":"Sprite Lata 354 cc x 6","price":9000,"stock":true,"unit":"pack"},
+{"id":26,"cat":"Línea Coca-Cola","name":"Sprite Lata 354 cc x 6","price":9000,"stock":true,"unit":"pack","foto":"https://images.pricely.ar/images/1/7790895000270.webp"},
 {"id":27,"cat":"Línea Coca-Cola","name":"Fanta Lata 354 cc x 6","price":9000,"stock":true,"unit":"pack","img":4},
 {"id":28,"cat":"Línea Coca-Cola","name":"Schweppes Tonica/pom. Lata x6","price":9000,"stock":true,"unit":"pack"},
 {"id":29,"cat":"Línea Coca-Cola","name":"Coca-Cola 237cc, x 12","price":14000,"stock":true,"unit":"pack"},
