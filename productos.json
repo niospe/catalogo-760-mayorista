@@ -19,7 +19,7 @@
 {"id":18,"cat":"Línea Coca-Cola","name":"Coca-Cola desc 1000cc x9","stock":false,"unit":"pack"},
 {"id":19,"cat":"Línea Coca-Cola","name":"Coca-Cola desc 500cc x12","price":19000,"stock":true,"unit":"pack","v":1796665416585},
 {"id":20,"cat":"Línea Coca-Cola","name":"Coca-Cola sin azúcar desc 500cc x12","price":19000,"stock":true,"unit":"pack","foto":"https://statics.dinoonline.com.ar/imagenes/medium_150x150/3080136_m.jpg"},
-{"id":21,"cat":"Línea Coca-Cola","name":"Fanta desc 500cc x12","price":19000,"stock":true,"unit":"pack","v":1796671198753},
+{"id":21,"cat":"Línea Coca-Cola","name":"Fanta desc 500cc x12","price":19000,"stock":true,"unit":"pack","v":1796671343844},
 {"id":22,"cat":"Línea Coca-Cola","name":"Sprite desc 500cc x12","price":19000,"stock":true,"unit":"pack","v":1796670992898},
 {"id":23,"cat":"Línea Coca-Cola","name":"Coca-Cola lata 354 cc. x 6","price":9000,"stock":true,"unit":"pack","foto":"https://images.pricely.ar/images/1/7790895000232.webp"},
 {"id":24,"cat":"Línea Coca-Cola","name":"Coca-Cola lata 220 cc. x 6","price":6000,"stock":true,"badge":"Oferta","unit":"pack","v":1796665652833},
