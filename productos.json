@@ -49,7 +49,7 @@
 {"id":48,"cat":"Bebidas blancas y aperitivos","name":"Branca 450 cc","price":11300,"stock":true,"unit":"unidad"},
 {"id":49,"cat":"Bebidas blancas y aperitivos","name":"Petaca Branca 50 cc. x 12","price":40000,"stock":true,"unit":"unidad"},
 {"id":50,"cat":"Bebidas blancas y aperitivos","name":"Grappa Valle Viejo x 930 cc.","price":9500,"stock":true,"badge":"Nuevo","unit":"unidad"},
-{"id":51,"cat":"Bebidas blancas y aperitivos","name":"Gancia One x 6 Latas x 476 cc","price":13000,"stock":true,"unit":"unidad"},
+{"id":51,"cat":"Bebidas blancas y aperitivos","name":"Gancia One x 6 Latas x 476 cc","price":13000,"stock":true,"unit":"unidad","v":1796819219244},
 {"id":52,"cat":"Bebidas blancas y aperitivos","name":"Gancia One x 6 Latas x 476 Cc- 00%","price":12000,"stock":true,"unit":"unidad"},
 {"id":53,"cat":"Bebidas blancas y aperitivos","name":"Gancia 1 lt.","price":7900,"stock":true,"unit":"unidad"},
 {"id":54,"cat":"Bebidas blancas y aperitivos","name":"Cinzano 1l","price":8500,"stock":true,"unit":"unidad"},
