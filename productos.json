@@ -140,7 +140,7 @@
 {"id":139,"cat":"Aguas y jugos","name":"Agua Magna 500 cc. x 6","price":4800,"stock":true,"badge":"Nuevo","unit":"pack"},
 {"id":140,"cat":"Aguas y jugos","name":"Agua Magna 1500 cc. x 6","price":6000,"stock":true,"badge":"Nuevo","unit":"pack"},
 {"id":141,"cat":"Aguas y jugos","name":"Agua Magna 2000 cc. x 6","price":7000,"stock":true,"badge":"Nuevo","unit":"pack"},
-{"id":142,"cat":"Energizantes","name":"Speed XL Pack x 12","price":28000,"half":14000,"stock":true,"unit":"pack","v":1797080940320},
+{"id":142,"cat":"Energizantes","name":"Speed XL Pack x 12","price":28000,"half":14000,"stock":true,"unit":"pack","v":1797081509198},
 {"id":143,"cat":"Energizantes","name":"Monster 473cc.x6","price":17000,"stock":true,"unit":"pack","img":145,"foto":"https://www.alfonsadistribuidora.com.ar/database/articulo/fotos/191/Energizante%20Monster%20ENERGY%20473cc__1.jpg"},
 {"id":144,"cat":"Energizantes","name":"Monster 473cc.x 6 Mango","price":17000,"stock":true,"unit":"pack","img":145,"foto":"https://images.rappi.com.ar/products/09ab9ab8-0afc-4a38-ab0b-d75280b7bb4f.jpg?d=900x750&e=webp&q=30"},
 {"id":145,"cat":"Energizantes","name":"Monster 473cc.x 6 Energy(blanco)","price":17000,"stock":true,"unit":"pack","v":1797080369591},
