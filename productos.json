@@ -202,7 +202,7 @@
 {"id":201,"cat":"Snacks","name":"Dulcitas 700 gr.","price":4500,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256365494},
 {"id":202,"cat":"Snacks","name":"Bolitas 700 gr.","price":4500,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256365494},
 {"id":203,"cat":"Snacks","name":"Tostadas López x 10 un. Saladas 800 gr.","price":5000,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797257714508},
-{"id":204,"cat":"Snacks","name":"Tostadas López x 10 un. Dulces 800 gr.","price":5000,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797257782543},
+{"id":204,"cat":"Snacks","name":"Tostadas López x 10 un. Dulces 800 gr.","price":5000,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797257955888},
 {"id":205,"cat":"Snacks","name":"Maní Saborizado Malva Pizza 1000 gr.","price":5500,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797257434021},
 {"id":206,"cat":"Snacks","name":"Maní Saborizado Malva Jamón 1000 gr.","price":5500,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797257526971},
 {"id":207,"cat":"Snacks","name":"Tutuca Dulcita 800 gr.","price":3800,"stock":true,"badge":"Nuevo","unit":"bolsa"},
@@ -243,5 +243,5 @@
 {"id":242,"cat":"Golosinas y varios","name":"Miski Jelly x 500 gr.","price":4900,"stock":true,"unit":"pack","img":238},
 {"id":243,"cat":"Golosinas y varios","name":"Miski Conitos Frutales x 500 gr.","price":4900,"stock":true,"unit":"pack","img":238},
 {"id":244,"cat":"Golosinas y varios","name":"Chupetín Misky Pop x 50 un.","price":6500,"stock":true,"unit":"pack"},
-{"id":245,"cat":"Snacks","name":"Vainillas Mauri pack x5 (80 gr)","price":520,"stock":true,"badge":"Nuevo","note":"precio c/u","unit":"unidad"}
+{"id":245,"cat":"Snacks","name":"Vainillas Mauri pack x5 (80 gr)","price":520,"stock":true,"badge":"Nuevo","note":"precio c/u","unit":"unidad","v":1797257955888}
 ]
