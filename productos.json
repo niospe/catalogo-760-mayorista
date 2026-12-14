@@ -157,7 +157,7 @@
 {"id":156,"cat":"Cervezas retornables","name":"Imperial Negra x 12","stock":false,"unit":"cajón"},
 {"id":157,"cat":"Cervezas retornables","name":"Heineken 1l x12","price":55000,"half":27500,"stock":true,"unit":"cajón","v":1797252161281},
 {"id":158,"cat":"Cervezas retornables","name":"Stella Artois 1l x12","price":52000,"half":26000,"stock":true,"unit":"cajón","v":1797252245781},
-{"id":159,"cat":"Cervezas retornables","name":"Andes Rubia x 12","price":46000,"stock":true,"unit":"cajón","v":1797253270835},
+{"id":159,"cat":"Cervezas retornables","name":"Andes Rubia x 12","price":46000,"stock":true,"unit":"cajón","v":1797253364909},
 {"id":160,"cat":"Cervezas retornables","name":"Andes Roja x12","price":46000,"stock":true,"unit":"cajón"},
 {"id":161,"cat":"Cervezas retornables","name":"Andes Negra x 12","stock":false,"unit":"cajón"},
 {"id":162,"cat":"Cervezas retornables","name":"Andes IPA x 12","price":46000,"stock":true,"unit":"cajón"},
