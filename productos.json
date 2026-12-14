@@ -153,7 +153,7 @@
 {"id":152,"cat":"Cervezas retornables","name":"Imperial Rubia","price":42000,"stock":true,"unit":"cajón","v":1797251465512},
 {"id":153,"cat":"Cervezas retornables","name":"Imperial Golden","price":42000,"half":21000,"stock":true,"unit":"cajón","v":1797251663368},
 {"id":154,"cat":"Cervezas retornables","name":"Imperial IPA x 12","price":45000,"half":22500,"stock":true,"unit":"cajón","v":1797251885978},
-{"id":155,"cat":"Cervezas retornables","name":"Imperial Roja x 12","stock":false,"unit":"cajón"},
+{"id":155,"cat":"Cervezas retornables","name":"Imperial Roja x 12","stock":false,"unit":"cajón","v":1797251950308},
 {"id":156,"cat":"Cervezas retornables","name":"Imperial Negra x 12","stock":false,"unit":"cajón"},
 {"id":157,"cat":"Cervezas retornables","name":"Heineken 1l x12","price":55000,"half":27500,"stock":true,"unit":"cajón","img":180},
 {"id":158,"cat":"Cervezas retornables","name":"Stella Artois 1l x12","price":52000,"half":26000,"stock":true,"unit":"cajón"},
