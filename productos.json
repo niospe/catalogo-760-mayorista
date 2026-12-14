@@ -196,7 +196,7 @@
 {"id":195,"cat":"Snacks","name":"Papas Fritas Finas (lluvia de Papas) 800 gr.","price":12500,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256146836},
 {"id":196,"cat":"Snacks","name":"Palitos Salados 1000 gr.","price":4800,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797257047270},
 {"id":197,"cat":"Snacks","name":"Chizitos 700 gr.","price":4200,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256456416},
-{"id":198,"cat":"Snacks","name":"Tutucas 1000 gr.","price":6500,"stock":true,"badge":"Oferta","unit":"bolsa"},
+{"id":198,"cat":"Snacks","name":"Tutucas 1000 gr.","price":6500,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797259507091},
 {"id":199,"cat":"Snacks","name":"Maní Salado Laurens 1000 gr.","price":6900,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797257311318},
 {"id":200,"cat":"Snacks","name":"Cascarones 400gr.","price":5000,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256589649},
 {"id":201,"cat":"Snacks","name":"Dulcitas 700 gr.","price":4500,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256365494},
