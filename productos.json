@@ -197,7 +197,7 @@
 {"id":196,"cat":"Snacks","name":"Palitos Salados 1000 gr.","price":4800,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797257047270},
 {"id":197,"cat":"Snacks","name":"Chizitos 700 gr.","price":4200,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256456416},
 {"id":198,"cat":"Snacks","name":"Tutucas 1000 gr.","price":6500,"stock":true,"badge":"Oferta","unit":"bolsa"},
-{"id":199,"cat":"Snacks","name":"Maní Salado Laurens 1000 gr.","price":6900,"stock":true,"badge":"Oferta","unit":"bolsa"},
+{"id":199,"cat":"Snacks","name":"Maní Salado Laurens 1000 gr.","price":6900,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797257224326},
 {"id":200,"cat":"Snacks","name":"Cascarones 400gr.","price":5000,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256589649},
 {"id":201,"cat":"Snacks","name":"Dulcitas 700 gr.","price":4500,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256365494},
 {"id":202,"cat":"Snacks","name":"Bolitas 700 gr.","price":4500,"stock":true,"badge":"Oferta","unit":"bolsa","v":1797256365494},
