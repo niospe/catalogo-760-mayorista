@@ -145,7 +145,7 @@
 {"id":144,"cat":"Energizantes","name":"Monster 473cc.x 6 Mango","price":17000,"stock":true,"unit":"pack","img":145,"foto":"https://images.rappi.com.ar/products/09ab9ab8-0afc-4a38-ab0b-d75280b7bb4f.jpg?d=900x750&e=webp&q=30"},
 {"id":145,"cat":"Energizantes","name":"Monster 473cc.x 6 Energy(blanco)","price":17000,"stock":true,"unit":"pack","v":1797080369591},
 {"id":146,"cat":"Energizantes","name":"Monster 473cc.x 6 Zero / Rosa","price":17000,"stock":true,"unit":"pack","v":1797080732155},
-{"id":147,"cat":"Cervezas retornables","name":"Quilmes Cristal","price":37800,"half":19000,"stock":true,"unit":"cajón"},
+{"id":147,"cat":"Cervezas retornables","name":"Quilmes Cristal","price":37800,"half":19000,"stock":true,"unit":"cajón","v":1797250518696},
 {"id":148,"cat":"Cervezas retornables","name":"Brahma","price":38000,"half":19000,"stock":true,"unit":"cajón"},
 {"id":149,"cat":"Cervezas retornables","name":"Budweiser","price":38000,"half":19000,"stock":true,"unit":"cajón"},
 {"id":150,"cat":"Cervezas retornables","name":"Iguana 1 lt. x 12","price":29000,"stock":true,"note":"+ envases","unit":"cajón"},
