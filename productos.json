@@ -103,7 +103,7 @@
 {"id":102,"cat":"Vinos","name":"Vino Toro Tinto Tetra x12","price":24000,"half":12500,"stock":true,"unit":"caja","v":1797015873409},
 {"id":103,"cat":"Vinos","name":"Vino Toro Blanco Tetra x12","price":21000,"half":11000,"stock":true,"unit":"caja","v":1797015935978},
 {"id":104,"cat":"Vinos","name":"Canciller 1,25 cc. x 6","price":15500,"stock":true,"unit":"caja"},
-{"id":105,"cat":"Vinos","name":"Viña de Balbo 1.25 cc. x6","price":14500,"stock":true,"unit":"caja"},
+{"id":105,"cat":"Vinos","name":"Viña de Balbo 1.25 cc. x6","price":14500,"stock":true,"unit":"caja","v":1797273321493},
 {"id":106,"cat":"Vinos","name":"Estancia Mendoza 750 cc. x6","price":18000,"stock":true,"unit":"caja"},
 {"id":107,"cat":"Vinos","name":"Alma Mora Cabernet/malbec x6","stock":false,"unit":"caja"},
 {"id":108,"cat":"Vinos","name":"Los Árboles Malbec x6","stock":false,"unit":"caja"},
