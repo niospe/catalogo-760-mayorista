@@ -150,7 +150,7 @@
 {"id":149,"cat":"Cervezas retornables","name":"Budweiser","price":38000,"half":19000,"stock":true,"unit":"cajón","v":1797251300691},
 {"id":150,"cat":"Cervezas retornables","name":"Iguana 1 lt. x 12","price":29000,"stock":true,"note":"+ envases","unit":"cajón","v":1797251236285},
 {"id":151,"cat":"Cervezas retornables","name":"Córdoba 1 lt. x 12","price":30000,"stock":true,"note":"+ envases","unit":"cajón"},
-{"id":152,"cat":"Cervezas retornables","name":"Imperial Rubia","price":42000,"stock":true,"unit":"cajón"},
+{"id":152,"cat":"Cervezas retornables","name":"Imperial Rubia","price":42000,"stock":true,"unit":"cajón","v":1797251401746},
 {"id":153,"cat":"Cervezas retornables","name":"Imperial Golden","price":42000,"half":21000,"stock":true,"unit":"cajón"},
 {"id":154,"cat":"Cervezas retornables","name":"Imperial IPA x 12","price":45000,"half":22500,"stock":true,"unit":"cajón"},
 {"id":155,"cat":"Cervezas retornables","name":"Imperial Roja x 12","stock":false,"unit":"cajón"},
