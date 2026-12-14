@@ -148,7 +148,7 @@
 {"id":147,"cat":"Cervezas retornables","name":"Quilmes Cristal","price":37800,"half":19000,"stock":true,"unit":"cajón","v":1797250981158},
 {"id":148,"cat":"Cervezas retornables","name":"Brahma","price":38000,"half":19000,"stock":true,"unit":"cajón","v":1797250653070},
 {"id":149,"cat":"Cervezas retornables","name":"Budweiser","price":38000,"half":19000,"stock":true,"unit":"cajón","v":1797251079429},
-{"id":150,"cat":"Cervezas retornables","name":"Iguana 1 lt. x 12","price":29000,"stock":true,"note":"+ envases","unit":"cajón"},
+{"id":150,"cat":"Cervezas retornables","name":"Iguana 1 lt. x 12","price":29000,"stock":true,"note":"+ envases","unit":"cajón","v":1797251144174},
 {"id":151,"cat":"Cervezas retornables","name":"Córdoba 1 lt. x 12","price":30000,"stock":true,"note":"+ envases","unit":"cajón"},
 {"id":152,"cat":"Cervezas retornables","name":"Imperial Rubia","price":42000,"stock":true,"unit":"cajón"},
 {"id":153,"cat":"Cervezas retornables","name":"Imperial Golden","price":42000,"half":21000,"stock":true,"unit":"cajón"},
