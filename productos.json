@@ -160,7 +160,7 @@
 {"id":159,"cat":"Cervezas retornables","name":"Andes Rubia x 12","price":46000,"stock":true,"unit":"cajón","v":1797253364909},
 {"id":160,"cat":"Cervezas retornables","name":"Andes Roja x12","price":46000,"stock":true,"unit":"cajón","v":1797253565767},
 {"id":161,"cat":"Cervezas retornables","name":"Andes Negra x 12","stock":false,"unit":"cajón"},
-{"id":162,"cat":"Cervezas retornables","name":"Andes IPA x 12","price":46000,"stock":true,"unit":"cajón"},
+{"id":162,"cat":"Cervezas retornables","name":"Andes IPA x 12","price":46000,"stock":true,"unit":"cajón","v":1797253648412},
 {"id":163,"cat":"Cervezas en lata","name":"Quilmes Lata 473cc x6","stock":false,"unit":"pack"},
 {"id":164,"cat":"Cervezas en lata","name":"Budweiser Lata 473cc x6","price":12500,"stock":true,"unit":"pack"},
 {"id":165,"cat":"Cervezas en lata","name":"Brahma Lata 473 cc. x 6","price":12000,"stock":true,"unit":"pack"},
