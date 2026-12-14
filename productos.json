@@ -206,7 +206,7 @@
 {"id":205,"cat":"Snacks","name":"Maní Saborizado Malva Pizza 1000 gr.","price":5500,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797257434021},
 {"id":206,"cat":"Snacks","name":"Maní Saborizado Malva Jamón 1000 gr.","price":5500,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797257526971},
 {"id":207,"cat":"Snacks","name":"Tutuca Dulcita 800 gr.","price":3800,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797258318411},
-{"id":208,"cat":"Snacks","name":"Tutuca Dulcita 2000 gr.","price":7800,"stock":true,"badge":"Nuevo","unit":"bolsa"},
+{"id":208,"cat":"Snacks","name":"Tutuca Dulcita 2000 gr.","price":7800,"stock":true,"badge":"Nuevo","unit":"bolsa","v":1797258381773},
 {"id":209,"cat":"Descartables y bolsas","name":"Bolsa Camiseta 30 x 40","price":2200,"stock":true,"unit":"unidad"},
 {"id":210,"cat":"Descartables y bolsas","name":"Bolsa Camiseta 40 x 50","price":3600,"stock":true,"unit":"unidad"},
 {"id":211,"cat":"Descartables y bolsas","name":"Rollo Precorte 15x20 / 15x25","price":4800,"stock":true,"unit":"unidad"},
