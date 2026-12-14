@@ -187,7 +187,7 @@
 {"id":186,"cat":"Cervezas en lata","name":"Budweiser Lata 710 cc. x 4","price":11000,"stock":true,"unit":"pack"},
 {"id":187,"cat":"Cervezas en lata","name":"Quilmes Lata 710 cc x 4","price":10000,"stock":true,"unit":"pack"},
 {"id":188,"cat":"Cervezas en lata","name":"Schneider Lata 710 cc x 6","price":16000,"stock":true,"unit":"pack"},
-{"id":189,"cat":"Cervezas en lata","name":"Cerveza 361","price":11000,"stock":true,"unit":"pack","v":1797271786633},
+{"id":189,"cat":"Cervezas en lata","name":"Cerveza 361","price":11000,"stock":true,"unit":"pack","v":1797271862686},
 {"id":190,"cat":"Cervezas en lata","name":"Corona 710cc. x 12","price":55000,"stock":true,"unit":"pack"},
 {"id":191,"cat":"Línea Pepsi","name":"Pepsi 2 lt. x 8 con Envase Inc.","price":22500,"stock":true,"note":"envase incluido","unit":"pack"},
 {"id":192,"cat":"Línea Pepsi","name":"7Up 2 lt. x 8 con Envase Inc.","price":22500,"stock":true,"note":"envase incluido","unit":"pack"},
