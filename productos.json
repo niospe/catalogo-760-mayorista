@@ -42,7 +42,7 @@
 {"id":41,"cat":"Pritty y gaseosas","name":"Soda Saldan 2000cc. x6","price":8900,"stock":true,"unit":"pack","foto":"https://images.rappi.com.ar/products/0b0055e4-d7d1-4313-a8e8-399f5c58772e.png?d=900x750&e=webp&q=30"},
 {"id":42,"cat":"Pritty y gaseosas","name":"Livra 1500cc, x 6 (pera,pomelo,manzana,nar.)","price":7500,"stock":true,"unit":"pack"},
 {"id":43,"cat":"Pritty y gaseosas","name":"Livra 500cc, x 6 (pera,pomelo,manzana,nar.)","price":5900,"stock":true,"unit":"pack"},
-{"id":44,"cat":"Carbón y leña","name":"Carbón 3 kg","price":3300,"stock":true,"note":"mínimo 5 bolsas","unit":"bolsa"},
+{"id":44,"cat":"Carbón y leña","name":"Carbón 3 kg","price":3300,"stock":true,"note":"mínimo 5 bolsas","unit":"bolsa","v":1797260040076},
 {"id":45,"cat":"Carbón y leña","name":"Leña 5 kg","price":3300,"stock":true,"note":"mínimo 5 bolsas","unit":"bolsa"},
 {"id":46,"cat":"Carbón y leña","name":"Carbón 4 kg","price":3900,"stock":true,"note":"mínimo 5 bolsas","unit":"bolsa","v":1797259947113},
 {"id":47,"cat":"Bebidas blancas y aperitivos","name":"Branca 750cc.","price":15900,"stock":true,"unit":"unidad"},
