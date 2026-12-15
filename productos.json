@@ -135,7 +135,7 @@
 {"id":134,"cat":"Aguas y jugos","name":"Agua x 6.2 lt. Villa Del Sur","price":3500,"stock":true,"unit":"pack"},
 {"id":135,"cat":"Aguas y jugos","name":"Brio 1500cc x 6 Naranja/pomelo/manzana","price":7500,"stock":true,"unit":"pack"},
 {"id":136,"cat":"Aguas y jugos","name":"Agua Asppen bidón 6 L","price":1400,"stock":true,"note":"precio por bidón","unit":"pack","v":1797272267086},
-{"id":137,"cat":"Aguas y jugos","name":"Agua Asppen bidón 6 L (llevando 5)","price":1300,"stock":true,"note":"precio por bidón","unit":"pack"},
+{"id":137,"cat":"Aguas y jugos","name":"Agua Asppen bidón 6 L (llevando 5)","price":1300,"stock":true,"note":"precio por bidón","unit":"pack","v":1797338380096},
 {"id":138,"cat":"Aguas y jugos","name":"Agua Asppen bidón 6 L (llevando 10)","price":1200,"stock":true,"note":"precio por bidón","unit":"pack"},
 {"id":139,"cat":"Aguas y jugos","name":"Agua Magna 500 cc. x 6","price":4800,"stock":true,"badge":"Nuevo","unit":"pack"},
 {"id":140,"cat":"Aguas y jugos","name":"Agua Magna 1500 cc. x 6","price":6000,"stock":true,"badge":"Nuevo","unit":"pack"},
