@@ -230,7 +230,6 @@
 {"id":229,"cat":"Encendedores","name":"Encendedor BX7 x 10","price":6500,"stock":true,"unit":"pack","v":1797359812870},
 {"id":230,"cat":"Encendedores","name":"Encendedor Magiclick x 20 un.","price":7500,"stock":true,"unit":"pack","v":1797359748312},
 {"id":231,"cat":"Golosinas y varios","name":"Chupetín Evolution x 24","price":6500,"stock":true,"badge":"Oferta","unit":"pack"},
-{"id":232,"cat":"Golosinas y varios","name":"Menthoplus x 12","price":6500,"stock":true,"badge":"Oferta","unit":"pack"},
 {"id":233,"cat":"Golosinas y varios","name":"Top Line x 20 Menta/fruta","price":9500,"stock":true,"badge":"Oferta","unit":"pack"},
 {"id":234,"cat":"Golosinas y varios","name":"Top Line Seven x 20","price":15500,"stock":true,"badge":"Oferta","unit":"pack"},
 {"id":235,"cat":"Golosinas y varios","name":"Pilas AAA Blister x14","price":24500,"stock":true,"badge":"Oferta","note":"$1.750 c/u","unit":"pack"},
